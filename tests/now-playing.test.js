@@ -112,8 +112,10 @@ test('hides ad breaks and raw tag data, and keeps the song from tagged titles', 
     // seen live on Airwaves: an ad marker, and an iHeart station ID with raw tags
     assert.equal(cleanTitle('ad|main - Commercial Break - https://prod-54-204-66-137.amperwave.net/ad'), null);
     assert.equal(cleanTitle('Houston\'s Rock & Alternative - text="94-5 The Buzz" song_spot="T" MediaBaseId="0" itunesTrackId="0"'), null);
-    // the same tag format on a real song keeps just the song
+    // the same tag format on a real song: artist and song, with the title taken from the tag
+    assert.equal(cleanTitle('Nirvana - text="Come As You Are" song_spot="M" MediaBaseId="1063483" itunesTrackId="0"'), 'Nirvana - Come As You Are');
     assert.equal(cleanTitle('Imagine Dragons - Believer - text="Believer" song_spot="M" MediaBaseId="2410939" itunesTrackId="0"'), 'Imagine Dragons - Believer');
+    assert.equal(cleanTitle('text="Smells Like Teen Spirit" song_spot="M"'), 'Smells Like Teen Spirit');
     assert.equal(cleanTitle('Foo Fighters - Everlong - https://station.example.com/now'), 'Foo Fighters - Everlong');
     assert.equal(cleanTitle('Advertisement'), null);
     assert.equal(cleanTitle('Daft Punk - One More Time'), 'Daft Punk - One More Time');

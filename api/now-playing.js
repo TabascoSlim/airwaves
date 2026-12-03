@@ -53,9 +53,14 @@ function cleanTitle(title) {
     // song_spot "M" means music; anything else (station IDs, promos, ads) isn't a song.
     const spot = text.match(/\bsong_spot="?([A-Za-z])"?/);
     if (spot && spot[1].toUpperCase() !== 'M') return null;
+    // The song's title is often inside the tags ('Nirvana - text="Come As You Are" ...'): keep it
+    const tagged = text.match(/^(?:(.*?)\s*-\s*)?text="([^"]*)"/);
+    const song = tagged ? tagged[2].trim() : '';
     // Cut the tags off: everything from the first key="value" or key=value pair
     const tagAt = text.search(/(?:^|\s-\s|\s)[A-Za-z_]+=("[^"]*"|\S+)/);
     if (tagAt >= 0) text = text.slice(0, tagAt);
+    text = text.replace(/[\s\-–—|]+$/, '').trim();
+    if (song && !text.toLowerCase().endsWith(song.toLowerCase())) text = text ? `${text} - ${song}` : song;
     // Drop web addresses tacked on the end ('Song - https://...')
     text = text.replace(/(\s*-\s*)?(https?:\/\/|www\.)\S*$/i, '');
     text = text.replace(/[\s\-–—|]+$/, '').trim();
